@@ -4,6 +4,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
 	<modelVersion>4.0.0</modelVersion>
+
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
@@ -14,6 +15,7 @@
 	<groupId>com.miraclesoft</groupId>
 	<artifactId>ChatApplication</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+
 	<name>ChatApplication</name>
 	<description>AI Chat Application using Spring AI and Google Gemini</description>
 
@@ -21,6 +23,7 @@
 		<java.version>21</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
 		<jjwt.version>0.13.0</jjwt.version>
+		<lombok.version>1.18.42</lombok.version>
 	</properties>
 
 	<dependencies>
@@ -49,12 +52,12 @@
 			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
 
+		<!-- Environment Variables -->
 		<dependency>
 			<groupId>io.github.cdimascio</groupId>
 			<artifactId>dotenv-java</artifactId>
 			<version>3.2.0</version>
 		</dependency>
-
 
 		<!-- Spring AI - Google GenAI -->
 		<dependency>
@@ -62,12 +65,13 @@
 			<artifactId>spring-ai-starter-model-google-genai</artifactId>
 		</dependency>
 
-		<!-- Apache PDFBox: Extract text from PDF documents -->
+		<!-- Apache PDFBox -->
 		<dependency>
 			<groupId>org.apache.pdfbox</groupId>
 			<artifactId>pdfbox</artifactId>
 			<version>3.0.6</version>
 		</dependency>
+
 		<!-- Microsoft Word and Excel document extraction -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
@@ -75,16 +79,15 @@
 			<version>5.4.1</version>
 		</dependency>
 
-		<!-- Spring AI OpenAI-compatible model integration -->
-		<!--<dependency>
-			<groupId>org.springframework.ai</groupId>
-			<artifactId>spring-ai-starter-model-openai</artifactId>
-		</dependency>-->
-
 		<!-- MySQL -->
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 
@@ -92,6 +95,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
 			<optional>true</optional>
 		</dependency>
 
@@ -156,9 +160,26 @@
 
 	<build>
 		<plugins>
+
+			<!-- Spring Boot Maven Plugin -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+
+			<!-- Maven Compiler Plugin with Lombok Annotation Processing -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
 			</plugin>
 
 		</plugins>
