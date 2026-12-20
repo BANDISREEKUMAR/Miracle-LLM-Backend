@@ -22,7 +22,9 @@ public class ChatMessage {
 	@Column(nullable = false, columnDefinition = "TEXT")
 	private String question;
 
-	@Column(nullable = false, columnDefinition = "LONGTEXT")
+//	@Column(nullable = false, columnDefinition = "LONGTEXT")
+//	private String answer;
+	@Column(nullable = false, columnDefinition = "TEXT")
 	private String answer;
 
 	@Column(nullable = false, length = 20)
