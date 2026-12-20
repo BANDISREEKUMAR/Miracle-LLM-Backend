@@ -1,0 +1,75 @@
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Keep Maven wrapper configuration
+!.mvn/wrapper/maven-wrapper.properties
+
+
+# Eclipse IDE
+
+.classpath
+.project
+.settings/
+.metadata/
+.loadpath
+.recommenders/
+
+
+# Spring Tool Suite (STS)
+
+.apt_generated/
+.factorypath
+.springBeans
+.sts4-cache/
+
+
+
+# NetBeans
+
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+
+# VS Code
+
+.vscode/
+
+
+# Build Files
+
+build/
+!src/main/**/build/
+!src/test/**/build/
+
+
+# Logs
+
+*.log
+logs/
+
+
+# Operating System
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# Temporary Files
+
+*.tmp
+*.bak
+*.swp
+*.swo
+
